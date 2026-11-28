@@ -17,6 +17,7 @@ from engine.robust import (
     rank_robust_sites,
     COVERAGE_SCENARIOS
 )
+from components.regional import render_regional
 
 
 # --------------------------------
@@ -53,7 +54,8 @@ scenario = st.sidebar.selectbox(
     "Emergency Scenario",
     [
         "Campus Emergency",
-        "Post-Hurricane Response"
+        "Post-Hurricane Response",
+        "Regional Resilience Planner"
     ]
 )
 
@@ -87,6 +89,19 @@ st.warning(
     "dispatch, or emergency response system."
 )
 
+# --------------------------------
+# REGIONAL RESILIENCE PLANNER
+# --------------------------------
+
+if scenario == "Regional Resilience Planner":
+
+    render_regional(
+        aircraft,
+        ground_resources,
+        conditions
+    )
+
+    st.stop()
 
 # --------------------------------
 # HURRICANE SCENARIO
