@@ -1,0 +1,48 @@
+{
+  "mode": "live_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "generated_utc": "2026-12-01T01:45:58.382950+00:00",
+  "prompt_version": "milton-extraction-v1",
+  "report_fingerprint": "f698ebd879b18f778e2dcc0d63c73c999f08c93d6c614571f74b13d7153b1031",
+  "raw": {
+    "findings": [
+      {
+        "source_id": "MIL-01",
+        "location": "mobile home park off Harvey Road",
+        "hazard": "flooding",
+        "observation": "A mobile home park experienced heavy flooding requiring a high-water rescue in chest-deep water.",
+        "evidence": "officers with LPD waded into a heavily flooded mobile home park off Harvey Road early this morning.  Officers were in full uniform in chest deep water",
+        "assessment": "Inspect for structural inundation and water line marks on mobile homes."
+      }
+    ]
+  },
+  "findings": [
+    {
+      "source_id": "MIL-01",
+      "location": "mobile home park off Harvey Road",
+      "hazard": "flooding",
+      "observation": "A mobile home park experienced heavy flooding requiring a high-water rescue in chest-deep water.",
+      "evidence": "officers with LPD waded into a heavily flooded mobile home park off Harvey Road early this morning.  Officers were in full uniform in chest deep water",
+      "assessment": "Inspect for structural inundation and water line marks on mobile homes.",
+      "id": "F-01",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-10-2024/",
+      "source_date": "2024-10-10",
+      "review_status": "pending_human_review"
+    }
+  ],
+  "rejected": [],
+  "usage": {
+    "promptTokenCount": 7030,
+    "candidatesTokenCount": 135,
+    "totalTokenCount": 7165,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 7030
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "attempts": []
+}

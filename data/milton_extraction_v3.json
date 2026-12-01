@@ -1,0 +1,1023 @@
+{
+  "mode": "live_gemini",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "generated_utc": "2026-12-01T02:01:24.290825+00:00",
+  "prompt_version": "milton-evidence-first-v3",
+  "report_fingerprint": "f698ebd879b18f778e2dcc0d63c73c999f08c93d6c614571f74b13d7153b1031",
+  "raw": {
+    "passages": [
+      {
+        "passage_id": "MIL-01-P002",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-01-P010",
+        "findings": [
+          {
+            "location": "Lakeland",
+            "hazard": "flooding",
+            "observation": "Areas around Lakeland hit very hard with flooding from over 12 inches of rain"
+          },
+          {
+            "location": "Harvey Road",
+            "hazard": "flooding",
+            "observation": "Heavily flooded mobile home park where a high-water rescue was conducted in chest deep water"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-01-P011",
+        "findings": [
+          {
+            "location": "Lakeland",
+            "hazard": "flooding",
+            "observation": "Three lift stations are flooded and 43 are without power"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-01-P012",
+        "findings": [
+          {
+            "location": "streets",
+            "hazard": "debris",
+            "observation": "Downed power lines, tree debris, and ponding water impacting streets"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-01-P013",
+        "findings": [
+          {
+            "location": "community",
+            "hazard": "tree_damage",
+            "observation": "Tree debris in all corners of the community"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-01-P014",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P001",
+        "findings": [
+          {
+            "location": "Lakeland",
+            "hazard": "other_visible_damage",
+            "observation": "Extensive wind and flood damage"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-02-P002",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P003",
+        "findings": [
+          {
+            "location": "Lakeland",
+            "hazard": "flooding",
+            "observation": "Areas hit very hard with flooding from over 12 inches of rain, with ponding still evident"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-02-P006",
+        "findings": [
+          {
+            "location": "NW and SE areas of the City",
+            "hazard": "tree_damage",
+            "observation": "Areas with the most tree damage"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-02-P007",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P008",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P009",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P010",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P011",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P012",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-02-P016",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P002",
+        "findings": [
+          {
+            "location": "right-of-way",
+            "hazard": "tree_damage",
+            "observation": "Over 120 trees cleared from right-of-way"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-03-P003",
+        "findings": [
+          {
+            "location": "Combee Settlement, Polk City, Orangedale and Highland City",
+            "hazard": "flooding",
+            "observation": "Some residents in these areas are flooded"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-03-P004",
+        "findings": [
+          {
+            "location": "west side of Lakeland",
+            "hazard": "other_visible_damage",
+            "observation": "Appears to be the most heavily impacted by wind and flooding damage"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-03-P006",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P007",
+        "findings": [
+          {
+            "location": "Lakeland",
+            "hazard": "flooding",
+            "observation": "Areas around Lakeland hit very hard with flooding from over 12 inches of rain, and all area lakes are flooded"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-03-P008",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P009",
+        "findings": [
+          {
+            "location": "water bodies",
+            "hazard": "flooding",
+            "observation": "Experiencing high water levels, potential contamination and submerged structures"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-03-P010",
+        "findings": [
+          {
+            "location": "Angelina Lane, Rolling Woods Lane, Emerald Terrace, Lake Point Drive, Elon Crest Drive, Williamstown Boulevard, and Hollingsworth Hills Avenue, Condor Drive, Swallow Drive, Monterey Lane, 7 th Court, West 7 th Street, North Brunell Parkway, Garden Drive, Dogwood Lane, Penny Lane, North Socrum Loop",
+            "hazard": "structural_damage",
+            "observation": "Water main breaks occurred"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-03-P011",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P013",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P014",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P015",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P016",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P017",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P018",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-03-P019",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P003",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P004",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P005",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P006",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P007",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P008",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P011",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P012",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P013",
+        "findings": [
+          {
+            "location": "Lakeland",
+            "hazard": "flooding",
+            "observation": "Areas around Lakeland hit very hard with flooding, all area lakes are flooded, and drainage lakes, tributaries and rivers have high levels"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-04-P014",
+        "findings": [
+          {
+            "location": "Peace and Hillsborough Rivers",
+            "hazard": "flooding",
+            "observation": "Have been in flood stage, leading to significant regional flooding"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-04-P015",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P017",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P019",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-04-P020",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P001",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P003",
+        "findings": [
+          {
+            "location": "Tampa Bay and Central Florida area",
+            "hazard": "flooding",
+            "observation": "Unprecedented flooding resulting from 1-in-1,000-year rainfall"
+          },
+          {
+            "location": "Lakeland area",
+            "hazard": "flooding",
+            "observation": "Experienced over 12 inches of rain with all area lakes flooded"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-05-P036",
+        "findings": [
+          {
+            "location": "Peace and Hillsborough Rivers",
+            "hazard": "flooding",
+            "observation": "In flood stage, leading to significant regional flooding"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-05-P037",
+        "findings": [
+          {
+            "location": "City and Polk County",
+            "hazard": "flooding",
+            "observation": "Flooding occurred throughout the City and Polk County with water draining into lakes"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-05-P038",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P040",
+        "findings": [
+          {
+            "location": "Lakeland area streets",
+            "hazard": "debris",
+            "observation": "Between 200,000 and 250,000 cubic yards of tree and vegetative debris needing removal"
+          }
+        ]
+      },
+      {
+        "passage_id": "MIL-05-P041",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P042",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P043",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P045",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P046",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P048",
+        "findings": []
+      },
+      {
+        "passage_id": "MIL-05-P051",
+        "findings": []
+      }
+    ]
+  },
+  "usage": {
+    "promptTokenCount": 5361,
+    "candidatesTokenCount": 2919,
+    "totalTokenCount": 8280,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5361
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "findings": [
+    {
+      "location": "Lakeland",
+      "hazard": "flooding",
+      "observation": "Areas around Lakeland hit very hard with flooding from over 12 inches of rain",
+      "id": "F-01",
+      "source_id": "MIL-01",
+      "passage_id": "MIL-01-P010",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-10-2024/",
+      "source_date": "2024-10-10",
+      "evidence": "There are some areas around Lakeland that were hit very hard with flooding.  Lakeland experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system, but it was some of the private systems were hit the hardest.  For example, officers with LPD waded into a heavily flooded mobile home park off Harvey Road early this morning.  Officers were in full uniform in chest deep water and eventually got the dive boat involved in the high-water rescue that saved eight individuals and several pets as the water continued to rise.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Harvey Road",
+      "hazard": "flooding",
+      "observation": "Heavily flooded mobile home park where a high-water rescue was conducted in chest deep water",
+      "id": "F-02",
+      "source_id": "MIL-01",
+      "passage_id": "MIL-01-P010",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-10-2024/",
+      "source_date": "2024-10-10",
+      "evidence": "There are some areas around Lakeland that were hit very hard with flooding.  Lakeland experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system, but it was some of the private systems were hit the hardest.  For example, officers with LPD waded into a heavily flooded mobile home park off Harvey Road early this morning.  Officers were in full uniform in chest deep water and eventually got the dive boat involved in the high-water rescue that saved eight individuals and several pets as the water continued to rise.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "streets",
+      "hazard": "debris",
+      "observation": "Downed power lines, tree debris, and ponding water impacting streets",
+      "id": "F-03",
+      "source_id": "MIL-01",
+      "passage_id": "MIL-01-P012",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-10-2024/",
+      "source_date": "2024-10-10",
+      "evidence": "Over 60% of the City’s 176 traffic signals are out.  Please be patient on the streets and treat the signalized intersections like a four-way stop.  Only travel on the streets if you absolutely must because there are downed power lines, tree debris and ponding water impacting the streets.",
+      "assessment": "Review visible historical debris distribution.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "community",
+      "hazard": "tree_damage",
+      "observation": "Tree debris in all corners of the community",
+      "id": "F-04",
+      "source_id": "MIL-01",
+      "passage_id": "MIL-01-P013",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-10-2024/",
+      "source_date": "2024-10-10",
+      "evidence": "There is tree debris in all corners of the community that will need to be cleaned up.  Crews started working at first light to assist in getting streets cleared.  The City’s debris vendor has been mobilized; Thompson & DRC will be on the ground very soon to assist with debris pickup. All solid waste operations are suspended Thursday, Oct. 10 and Friday, October 11.  Solid waste crews are assisting with street clean-up and tree removal and will concentrate on regular operations next week.  We will know a lot more once the storm assessment teams report back on the impacts left from Hurricane Milton.",
+      "assessment": "Review visible historical vegetation damage.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Lakeland",
+      "hazard": "other_visible_damage",
+      "observation": "Extensive wind and flood damage",
+      "id": "F-05",
+      "source_id": "MIL-02",
+      "passage_id": "MIL-02-P001",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-11-2024/",
+      "source_date": "2024-10-11",
+      "evidence": "At the peak, Lakeland Electric had approximately 85,000 customers without power. Power has been restored to over half of those customers in just one day. As of 9 a.m. this morning, 38,000 customers are without power. Due to the extensive wind and flood damage, it is estimated that power restoration will take at least seven days to get all customers online.",
+      "assessment": "Review the reported historical physical impact.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Lakeland",
+      "hazard": "flooding",
+      "observation": "Areas hit very hard with flooding from over 12 inches of rain, with ponding still evident",
+      "id": "F-06",
+      "source_id": "MIL-02",
+      "passage_id": "MIL-02-P003",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-11-2024/",
+      "source_date": "2024-10-11",
+      "evidence": "There are some areas around Lakeland that were hit very hard with flooding.  The Lakeland area experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system.  Water is starting to subside, but some ponding is still evident.  Be careful and when approaching standing water in a vehicle, do so with extreme caution or avoid it all together.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "NW and SE areas of the City",
+      "hazard": "tree_damage",
+      "observation": "Areas with the most tree damage",
+      "id": "F-07",
+      "source_id": "MIL-02",
+      "passage_id": "MIL-02-P006",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-11-2024/",
+      "source_date": "2024-10-11",
+      "evidence": "Solid Waste crews continue to concentrate on clearing debris from the main roads. There is a focus on the NW and SE areas of the City that have the most tree damage. The City’s contract debris haulers have been mobilized and the City of Lakeland is getting debris sites ready.  These are FEMA contractors so we must adhere to the FEMA rules with debris.",
+      "assessment": "Review visible historical vegetation damage.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "right-of-way",
+      "hazard": "tree_damage",
+      "observation": "Over 120 trees cleared from right-of-way",
+      "id": "F-08",
+      "source_id": "MIL-03",
+      "passage_id": "MIL-03-P002",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-12-2024/",
+      "source_date": "2024-10-12",
+      "evidence": "City crews cleared over 120 trees from right-of-way to get main traffic corridors cleared. There are some side streets that are still impacted, and crews will get to them.  Resources continue to assist line crews with tree debris.",
+      "assessment": "Review visible historical vegetation damage.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Combee Settlement, Polk City, Orangedale and Highland City",
+      "hazard": "flooding",
+      "observation": "Some residents in these areas are flooded",
+      "id": "F-09",
+      "source_id": "MIL-03",
+      "passage_id": "MIL-03-P003",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-12-2024/",
+      "source_date": "2024-10-12",
+      "evidence": "At the peak Lakeland Electric had approximately 85,000 customers without power.  As of this morning that number is down to 21,000 without power. As restoration efforts progress, the outages are becoming increasingly challenging and time-consuming. Lakeland Electric is transitioning from repairing outages that restore power to thousands at a time to outages that restore power to hundreds at a time. It is estimated that power will be restored to all customers by Friday, October 18 th .  Those in the Combee Settlement, Polk City, Orangedale and Highland City that are not flooded should expect power to be restored on Tuesday, October 15, 2024.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "west side of Lakeland",
+      "hazard": "other_visible_damage",
+      "observation": "Appears to be the most heavily impacted by wind and flooding damage",
+      "id": "F-10",
+      "source_id": "MIL-03",
+      "passage_id": "MIL-03-P004",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-12-2024/",
+      "source_date": "2024-10-12",
+      "evidence": "Please be patient because there are some areas where crews are trudging through water and climbing over tree debris to restore power. Customers currently experiencing flooding may expect their power to be restored toward the end of the estimated timeframe. While the entire electric system was affected by wind and flooding damage, crews continue restoring power across the entire service area, the west side of Lakeland appears to be the most heavily impacted.",
+      "assessment": "Review the reported historical physical impact.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Lakeland",
+      "hazard": "flooding",
+      "observation": "Areas around Lakeland hit very hard with flooding from over 12 inches of rain, and all area lakes are flooded",
+      "id": "F-11",
+      "source_id": "MIL-03",
+      "passage_id": "MIL-03-P007",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-12-2024/",
+      "source_date": "2024-10-12",
+      "evidence": "There are some areas around Lakeland that were hit very hard with flooding.  The Lakeland area experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system.  Water is starting to subside, but some ponding is still evident.  All area lakes are flooded, and it is very difficult to alleviate flood conditions and lower the lake levels.  Lakeland residents in flood prone areas where the water continues to rise; please get out if safety is a concern. In emergency situations call 911.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "water bodies",
+      "hazard": "flooding",
+      "observation": "Experiencing high water levels, potential contamination and submerged structures",
+      "id": "F-12",
+      "source_id": "MIL-03",
+      "passage_id": "MIL-03-P009",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-update-october-12-2024/",
+      "source_date": "2024-10-12",
+      "evidence": "Please refrain from recreational contact in and around water bodies. Many of these systems have been adversely impacted by Hurricane Milton and are experiencing high water levels, potential contamination and submerged structures.  Please visit lakelandgov.net/hurricane for additional information regarding restoration and notices.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Lakeland",
+      "hazard": "flooding",
+      "observation": "Areas around Lakeland hit very hard with flooding, all area lakes are flooded, and drainage lakes, tributaries and rivers have high levels",
+      "id": "F-13",
+      "source_id": "MIL-04",
+      "passage_id": "MIL-04-P013",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-14-2024/",
+      "source_date": "2024-10-14",
+      "evidence": "There are some areas around Lakeland that were hit very hard with flooding.  The Lakeland area experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system.  All area lakes are flooded, and it is very difficult to alleviate flood conditions and lower lake levels. Most of the drainage lakes, tributaries and rivers have high levels and that is not helping flood situations.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Peace and Hillsborough Rivers",
+      "hazard": "flooding",
+      "observation": "Have been in flood stage, leading to significant regional flooding",
+      "id": "F-14",
+      "source_id": "MIL-04",
+      "passage_id": "MIL-04-P014",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-14-2024/",
+      "source_date": "2024-10-14",
+      "evidence": "There are three major watershed basins in the City of Lakeland, and outflows from area Lakes flow into either the Hillsborough River or the Peace River.  The Peace and Hillsborough Rivers eventually flow into the Gulf of Mexico.  Water flows from higher elevation to lower elevation.  The water bodies were naturally connected with streams and creeks but as the area became more urbanized drainage systems have been built to enhance those natural flows.   The operation of the flood control structures is coordinated to ensure that downstream drainage can handle the additional capacity without causing more flooding.  The downstream rivers (Peace and Hillsborough) flow through relatively flat terrain with little elevation changes, which leads to significant regional flooding after major storm events.  The Peace and Hillsborough Rivers have been in flood stage since the passing of Tropical Storm Debby, and Hurricanes Helene and Milton have fully exacerbated the flooding situation.  This makes it very difficult to drain flooded upstream waters.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Tampa Bay and Central Florida area",
+      "hazard": "flooding",
+      "observation": "Unprecedented flooding resulting from 1-in-1,000-year rainfall",
+      "id": "F-15",
+      "source_id": "MIL-05",
+      "passage_id": "MIL-05-P003",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-17-2024/",
+      "source_date": "2024-10-17",
+      "evidence": "The National Weather Service reported that Hurricane Milton's rainfall was a 1-in-1,000-year event, resulting in unprecedented flooding in the Tampa Bay and Central Florida area . The Lakeland area specifically experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system.  All area lakes are flooded, and it is very difficult to alleviate flood conditions and lower lake levels. Most of the drainage lakes, tributaries and rivers have high levels and that is not helping flood situations because of the higher-than-normal rainfall over the summer.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Lakeland area",
+      "hazard": "flooding",
+      "observation": "Experienced over 12 inches of rain with all area lakes flooded",
+      "id": "F-16",
+      "source_id": "MIL-05",
+      "passage_id": "MIL-05-P003",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-17-2024/",
+      "source_date": "2024-10-17",
+      "evidence": "The National Weather Service reported that Hurricane Milton's rainfall was a 1-in-1,000-year event, resulting in unprecedented flooding in the Tampa Bay and Central Florida area . The Lakeland area specifically experienced over 12 inches of rain in 24 hours taxing the City’s stormwater system.  All area lakes are flooded, and it is very difficult to alleviate flood conditions and lower lake levels. Most of the drainage lakes, tributaries and rivers have high levels and that is not helping flood situations because of the higher-than-normal rainfall over the summer.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Peace and Hillsborough Rivers",
+      "hazard": "flooding",
+      "observation": "In flood stage, leading to significant regional flooding",
+      "id": "F-17",
+      "source_id": "MIL-05",
+      "passage_id": "MIL-05-P036",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-17-2024/",
+      "source_date": "2024-10-17",
+      "evidence": "There are three major watershed basins in the City of Lakeland, and outflows from area lakes flow into either the Hillsborough River or the Peace River. Water flows from higher elevation to lower elevation.  The downstream rivers (Peace and Hillsborough) flow through relatively flat terrain with little elevation changes, which leads to significant regional flooding after major storm events. The Peace and Hillsborough Rivers have been in flood stage since the passing of Tropical Storm Debby, and Hurricanes Helene and Milton have fully exacerbated the flooding situation.  This makes it very difficult to drain flooded upstream waters.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "City and Polk County",
+      "hazard": "flooding",
+      "observation": "Flooding occurred throughout the City and Polk County with water draining into lakes",
+      "id": "F-18",
+      "source_id": "MIL-05",
+      "passage_id": "MIL-05-P037",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-17-2024/",
+      "source_date": "2024-10-17",
+      "evidence": "The largest surface water drainage system is Lake Parker. Lakes at higher elevation that flow into Lake Parker include Lake Gibson (via Lake Crago) and Lake Mirror .  Lake Bonny is at a relatively equal elevation to Lake Parker. The City has been pushing water from Lake Bonny to Lake Parker with a very high-volume pump at 5,000 gallons per minute since August 5, 2024.   The water from Lake Parker eventually flows to the Peace River via Lake Hancock but both those water bodies are also at flood level. Flooding occurred throughout the City and Polk County and the drainage continues to impact the Lake Parker/Bonny watersheds with water slowly draining into the lakes. Even though a high-volume pump is removing water from Lake Bonny, the urbanized drainage basin continues to input water to the lake.  Water naturally is seeping from higher elevation into the drainage basin. Lake Bonny in its natural state is approximately 400 million gallons.",
+      "assessment": "Review historical surface inundation extent.",
+      "review_status": "pending_human_review"
+    },
+    {
+      "location": "Lakeland area streets",
+      "hazard": "debris",
+      "observation": "Between 200,000 and 250,000 cubic yards of tree and vegetative debris needing removal",
+      "id": "F-19",
+      "source_id": "MIL-05",
+      "passage_id": "MIL-05-P040",
+      "source_url": "https://www.lakelandgov.net/news/posts/2024/october/public-notice-city-of-lakeland-hurricane-milton-restoration-update-october-17-2024/",
+      "source_date": "2024-10-17",
+      "evidence": "City of Lakeland crews estimate there are between 200,000 and 250,000 cubic yards of tree and vegetative debris that will need to be removed from Lakeland area streets. Hurricane debris including large yard waste piles and household items will be collected street by street by FEMA Contractors and city claw trucks. There is need to call in large piles of tree or household debris.",
+      "assessment": "Review visible historical debris distribution.",
+      "review_status": "pending_human_review"
+    }
+  ],
+  "rejected": [
+    {
+      "passage_id": "MIL-01-P011",
+      "source_id": "MIL-01",
+      "reason": "Location absent from original passage",
+      "finding": {
+        "location": "Lakeland",
+        "hazard": "flooding",
+        "observation": "Three lift stations are flooded and 43 are without power"
+      }
+    },
+    {
+      "passage_id": "MIL-03-P010",
+      "source_id": "MIL-03",
+      "reason": "Invalid hazard or field length",
+      "finding": {
+        "location": "Angelina Lane, Rolling Woods Lane, Emerald Terrace, Lake Point Drive, Elon Crest Drive, Williamstown Boulevard, and Hollingsworth Hills Avenue, Condor Drive, Swallow Drive, Monterey Lane, 7 th Court, West 7 th Street, North Brunell Parkway, Garden Drive, Dogwood Lane, Penny Lane, North Socrum Loop",
+        "hazard": "structural_damage",
+        "observation": "Water main breaks occurred"
+      }
+    }
+  ],
+  "passage_audit": [
+    {
+      "passage_id": "MIL-01-P002",
+      "source_id": "MIL-01",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-01-P010",
+      "source_id": "MIL-01",
+      "accepted": 2,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-01-P011",
+      "source_id": "MIL-01",
+      "accepted": 0,
+      "rejected": 1
+    },
+    {
+      "passage_id": "MIL-01-P012",
+      "source_id": "MIL-01",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-01-P013",
+      "source_id": "MIL-01",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-01-P014",
+      "source_id": "MIL-01",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P001",
+      "source_id": "MIL-02",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P002",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P003",
+      "source_id": "MIL-02",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P006",
+      "source_id": "MIL-02",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P007",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P008",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P009",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P010",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P011",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P012",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-02-P016",
+      "source_id": "MIL-02",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P002",
+      "source_id": "MIL-03",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P003",
+      "source_id": "MIL-03",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P004",
+      "source_id": "MIL-03",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P006",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P007",
+      "source_id": "MIL-03",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P008",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P009",
+      "source_id": "MIL-03",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P010",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 1
+    },
+    {
+      "passage_id": "MIL-03-P011",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P013",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P014",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P015",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P016",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P017",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P018",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-03-P019",
+      "source_id": "MIL-03",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P003",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P004",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P005",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P006",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P007",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P008",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P011",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P012",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P013",
+      "source_id": "MIL-04",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P014",
+      "source_id": "MIL-04",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P015",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P017",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P019",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-04-P020",
+      "source_id": "MIL-04",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P001",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P003",
+      "source_id": "MIL-05",
+      "accepted": 2,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P036",
+      "source_id": "MIL-05",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P037",
+      "source_id": "MIL-05",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P038",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P040",
+      "source_id": "MIL-05",
+      "accepted": 1,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P041",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P042",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P043",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P045",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P046",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P048",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    },
+    {
+      "passage_id": "MIL-05-P051",
+      "source_id": "MIL-05",
+      "accepted": 0,
+      "rejected": 0
+    }
+  ],
+  "missing_passages": [],
+  "candidate_count": 60
+}

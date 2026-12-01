@@ -1,0 +1,80 @@
+{
+  "description": "Provisional manual reference labels for selected aerial-observable historical impacts, not comprehensive damage inventory or official assessment assignments. Compare semantic location and hazard; review extra findings rather than assuming false positives. No coordinates or priorities inferred by LLM. Review status is pending; observations do not establish ongoing need on October 17.",
+  "labels": [
+    {
+      "id": "REF-01",
+      "location": "Harvey Road area",
+      "hazard": "flooding",
+      "source_ids": [
+        "MIL-01"
+      ],
+      "precision": "road area",
+      "assessment": "Review possible extent of historical inundation; not a confirmed current need."
+    },
+    {
+      "id": "REF-02",
+      "location": "Northwest Lakeland",
+      "hazard": "tree damage",
+      "source_ids": [
+        "MIL-02"
+      ],
+      "precision": "broad area",
+      "assessment": "Review visible vegetative damage."
+    },
+    {
+      "id": "REF-03",
+      "location": "Southeast Lakeland",
+      "hazard": "tree damage",
+      "source_ids": [
+        "MIL-02"
+      ],
+      "precision": "broad area",
+      "assessment": "Review visible vegetative damage."
+    },
+    {
+      "id": "REF-04",
+      "location": "Lake Parker / Lake Bonny watersheds",
+      "hazard": "flooding",
+      "source_ids": [
+        "MIL-05"
+      ],
+      "precision": "watershed area",
+      "assessment": "Review historical surface inundation; avoid treating a whole watershed as a point."
+    },
+    {
+      "id": "REF-05",
+      "location": "Lake Hancock",
+      "hazard": "flooding",
+      "source_ids": [
+        "MIL-05"
+      ],
+      "precision": "waterbody area",
+      "assessment": "Review historical flood extent near the waterbody."
+    }
+  ],
+  "review_only": [
+    {
+      "location": "Western Lakeland",
+      "hazard": "electrical-system impacts",
+      "source_ids": [
+        "MIL-03"
+      ],
+      "reason": "Electrical restoration impacts are not necessarily visible or suitable for aerial assessment."
+    },
+    {
+      "location": "Lakeland generally",
+      "hazard": "street debris and standing water",
+      "source_ids": [
+        "MIL-01",
+        "MIL-03"
+      ],
+      "reason": "Too broad for a specific map assignment without more geographic information."
+    }
+  ],
+  "negative_examples": [
+    "Aid program instructions and insurance assistance are not damage observations.",
+    "A named lake in a drainage-system description is not necessarily a distinct observed damage site.",
+    "Past flooding does not prove present road closures, people needing rescue, or aircraft suitability.",
+    "Do not count repeated mentions as independent assessment needs."
+  ]
+}
