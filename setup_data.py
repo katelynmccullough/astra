@@ -4,7 +4,7 @@ import urllib.request, csv, io, json
 ROOT=Path(__file__).resolve().parent
 URL='https://davidmegginson.github.io/ourairports-data/airports.csv'
 # Fixed sample of civilian airport identifiers, not a comprehensive public-use registry.
-CODES=set('LAL PCM FMY APF TPA PIE SPG CLW SRQ PGD RSW MCO ORL ISM SFB DAB FIN TIX MLB VRB FPR SUA PBI FLL FXE HWO OPF MIA TMB HST EYW MTH JAX CRG SGJ GNV OCF LEE X04 BKV ZPH GIF BOW AVF SEF OBE TLH PNS ECP CEW DSI MAI AAF CTY LCQ'.split())
+CODES=set('LAL PCM FMY APF TPA PIE SPG CLW SRQ PGD RSW MCO ORL ISM SFB DAB FIN TIX MLB VRB FPR SUA PBI FLL FXE HWO OPF MIA TMB EYW MTH JAX CRG SGJ GNV OCF LEE X04 BKV ZPH GIF BOW AVF SEF OBE TLH PNS ECP CEW DSI MAI AAF CTY LCQ'.split())
 print('Downloading public-domain OurAirports data (no API key or cloud credits)...')
 with urllib.request.urlopen(URL,timeout=90) as response:raw=response.read().decode('utf-8-sig')
 rows=[]

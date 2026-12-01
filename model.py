@@ -74,4 +74,17 @@ def optimize(points, candidates, jetson, uas, suitable):
     used={}
     for a in best['assignments']:used[a['base']]=used.get(a['base'],0)+1
     best['hq']=max(sorted(used),key=lambda x:used[x]) if used else None
-    return {'selected':best,'alternatives':rows[:12],'evaluated':len(rows),'total_weight':sum(p['weight'] for p in points),'point_count':len(points),'radii':{k:round(radius(v),2) for k,v in PROFILES.items()},'factor':FACTORS[0],'profiles':PROFILES}
+    # Every site gets an audit, even when it never appears among the top 12 pairs.
+    audit=[]
+    for site in candidates:
+        sid=site['id']; solo=next(r for r in rows if (not jetson or r['jetson_base']==sid) and (not uas or r['uas_base']==sid))
+        included=[r for r in rows if sid in (r['jetson_base'],r['uas_base'])]
+        used=[r for r in included if any(a['base']==sid for a in r['assignments'])]
+        selected_count=sum(a['base']==sid for a in best['assignments'])
+        candidate=used[0] if used else None
+        audit.append({'id':sid,'pairs_evaluated':len(included),'selected_count':selected_count,
+            'solo_count':len(solo['assignments']),'solo_weight':solo['reduced_weight'],'solo_nominal_weight':solo['nominal_weight'],
+            'best_used_weight':candidate['reduced_weight'] if candidate else None,
+            'best_used_count':len(candidate['assignments']) if candidate else None,
+            'best_used_pair':{'jetson_base':candidate['jetson_base'],'uas_base':candidate['uas_base']} if candidate else None})
+    return {'selected':best,'alternatives':rows[:12],'site_audit':audit,'evaluated':len(rows),'total_weight':sum(p['weight'] for p in points),'point_count':len(points),'radii':{k:round(radius(v),2) for k,v in PROFILES.items()},'factor':FACTORS[0],'profiles':PROFILES}

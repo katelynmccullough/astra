@@ -1,11 +1,275 @@
 [
   {
+    "id": "AAF",
+    "name": "Apalachicola Regional Airport",
+    "city": "Apalachicola",
+    "lat": 29.727501,
+    "lon": -85.027496,
+    "source": "https://ourairports.com/airports/KAAF/"
+  },
+  {
+    "id": "APF",
+    "name": "Naples Municipal Airport",
+    "city": "Naples",
+    "lat": 26.1525993347,
+    "lon": -81.7752990723,
+    "source": "https://ourairports.com/airports/KAPF/"
+  },
+  {
+    "id": "BKV",
+    "name": "Brooksville\u2013Tampa Bay Regional Airport",
+    "city": "Brooksville",
+    "lat": 28.469461,
+    "lon": -82.457114,
+    "source": "https://ourairports.com/airports/KBKV/"
+  },
+  {
+    "id": "BOW",
+    "name": "Bartow Executive Airport",
+    "city": "Bartow",
+    "lat": 27.943399,
+    "lon": -81.783401,
+    "source": "https://ourairports.com/airports/KBOW/"
+  },
+  {
+    "id": "CEW",
+    "name": "Bob Sikes Airport",
+    "city": "Crestview",
+    "lat": 30.778799057,
+    "lon": -86.522102356,
+    "source": "https://ourairports.com/airports/KCEW/"
+  },
+  {
+    "id": "CLW",
+    "name": "Clearwater Air Park",
+    "city": "Clearwater",
+    "lat": 27.9766998291,
+    "lon": -82.7586975098,
+    "source": "https://ourairports.com/airports/KCLW/"
+  },
+  {
+    "id": "CRG",
+    "name": "Jacksonville Executive at Craig Airport",
+    "city": "Jacksonville",
+    "lat": 30.3362998962,
+    "lon": -81.51439666750001,
+    "source": "https://ourairports.com/airports/KCRG/"
+  },
+  {
+    "id": "CTY",
+    "name": "Cross City Airport",
+    "city": "Cross City",
+    "lat": 29.6354999542,
+    "lon": -83.10479736330001,
+    "source": "https://ourairports.com/airports/KCTY/"
+  },
+  {
+    "id": "DAB",
+    "name": "Daytona Beach International Airport",
+    "city": "Daytona Beach",
+    "lat": 29.18255,
+    "lon": -81.059464,
+    "source": "https://ourairports.com/airports/KDAB/"
+  },
+  {
+    "id": "ECP",
+    "name": "Northwest Florida Beaches International Airport",
+    "city": "Panama City Beach",
+    "lat": 30.357106,
+    "lon": -85.795414,
+    "source": "https://ourairports.com/airports/KECP/"
+  },
+  {
+    "id": "EYW",
+    "name": "Key West International Airport",
+    "city": "Key West",
+    "lat": 24.556119,
+    "lon": -81.759579,
+    "source": "https://ourairports.com/airports/KEYW/"
+  },
+  {
+    "id": "FIN",
+    "name": "Flagler Executive Airport",
+    "city": "Palm Coast",
+    "lat": 29.4674,
+    "lon": -81.206299,
+    "source": "https://ourairports.com/airports/KXFL/"
+  },
+  {
+    "id": "FLL",
+    "name": "Fort Lauderdale Hollywood International Airport",
+    "city": "Fort Lauderdale",
+    "lat": 26.072599,
+    "lon": -80.152702,
+    "source": "https://ourairports.com/airports/KFLL/"
+  },
+  {
+    "id": "FMY",
+    "name": "Page Field",
+    "city": "Fort Myers",
+    "lat": 26.58659935,
+    "lon": -81.86329650879999,
+    "source": "https://ourairports.com/airports/KFMY/"
+  },
+  {
+    "id": "FPR",
+    "name": "Treasure Coast International Airport",
+    "city": "Fort Pierce",
+    "lat": 27.4951,
+    "lon": -80.368301,
+    "source": "https://ourairports.com/airports/KFPR/"
+  },
+  {
+    "id": "FXE",
+    "name": "Fort Lauderdale Executive Airport",
+    "city": "Fort Lauderdale",
+    "lat": 26.1972999573,
+    "lon": -80.1707000732,
+    "source": "https://ourairports.com/airports/KFXE/"
+  },
+  {
+    "id": "GIF",
+    "name": "Winter Haven Regional Airport - Gilbert Field",
+    "city": "Winter Haven",
+    "lat": 28.062901,
+    "lon": -81.753304,
+    "source": "https://ourairports.com/airports/KGIF/"
+  },
+  {
+    "id": "GNV",
+    "name": "Gainesville Regional Airport",
+    "city": "Gainesville",
+    "lat": 29.6900997162,
+    "lon": -82.2717971802,
+    "source": "https://ourairports.com/airports/KGNV/"
+  },
+  {
+    "id": "HST",
+    "name": "Homestead Air Reserve Base",
+    "city": "Homestead",
+    "lat": 25.4886,
+    "lon": -80.383598,
+    "source": "https://ourairports.com/airports/KHST/"
+  },
+  {
+    "id": "HWO",
+    "name": "North Perry Airport",
+    "city": "Hollywood",
+    "lat": 26.0012,
+    "lon": -80.2407,
+    "source": "https://ourairports.com/airports/KHWO/"
+  },
+  {
+    "id": "ISM",
+    "name": "Kissimmee Gateway Airport",
+    "city": "Orlando",
+    "lat": 28.2898006439,
+    "lon": -81.4371032715,
+    "source": "https://ourairports.com/airports/KISM/"
+  },
+  {
+    "id": "JAX",
+    "name": "Jacksonville International Airport",
+    "city": "Jacksonville",
+    "lat": 30.492469,
+    "lon": -81.687813,
+    "source": "https://ourairports.com/airports/KJAX/"
+  },
+  {
     "id": "LAL",
     "name": "Lakeland Linder International Airport",
     "city": "Lakeland",
-    "lat": 27.9893,
-    "lon": -82.0207,
+    "lat": 27.989267,
+    "lon": -82.020715,
     "source": "https://ourairports.com/airports/KLAL/"
+  },
+  {
+    "id": "LCQ",
+    "name": "Lake City Gateway Airport",
+    "city": "Lake City",
+    "lat": 30.181999,
+    "lon": -82.576897,
+    "source": "https://ourairports.com/airports/KLCQ/"
+  },
+  {
+    "id": "LEE",
+    "name": "Leesburg International Airport",
+    "city": "Leesburg",
+    "lat": 28.82309914,
+    "lon": -81.80870056,
+    "source": "https://ourairports.com/airports/KLEE/"
+  },
+  {
+    "id": "MAI",
+    "name": "Marianna Municipal Airport",
+    "city": "Marianna",
+    "lat": 30.837799,
+    "lon": -85.1819,
+    "source": "https://ourairports.com/airports/KMAI/"
+  },
+  {
+    "id": "MCO",
+    "name": "Orlando International Airport",
+    "city": "Orlando",
+    "lat": 28.429399490356445,
+    "lon": -81.30899810791016,
+    "source": "https://ourairports.com/airports/KMCO/"
+  },
+  {
+    "id": "MIA",
+    "name": "Miami International Airport",
+    "city": "Miami",
+    "lat": 25.796011,
+    "lon": -80.289751,
+    "source": "https://ourairports.com/airports/KMIA/"
+  },
+  {
+    "id": "MLB",
+    "name": "Melbourne Orlando International Airport",
+    "city": "Melbourne",
+    "lat": 28.102009,
+    "lon": -80.641088,
+    "source": "https://ourairports.com/airports/KMLB/"
+  },
+  {
+    "id": "MTH",
+    "name": "Florida Keys Marathon International Airport",
+    "city": "Marathon",
+    "lat": 24.726006,
+    "lon": -81.05138,
+    "source": "https://ourairports.com/airports/KMTH/"
+  },
+  {
+    "id": "OBE",
+    "name": "Okeechobee County Airport",
+    "city": "Okeechobee",
+    "lat": 27.262800216699997,
+    "lon": -80.8498001099,
+    "source": "https://ourairports.com/airports/KOBE/"
+  },
+  {
+    "id": "OCF",
+    "name": "Ocala International Airport - Jim Taylor Field",
+    "city": "Ocala",
+    "lat": 29.17259979,
+    "lon": -82.22419739,
+    "source": "https://ourairports.com/airports/KOCF/"
+  },
+  {
+    "id": "OPF",
+    "name": "Miami-Opa Locka Executive Airport",
+    "city": "Miami",
+    "lat": 25.907,
+    "lon": -80.278397,
+    "source": "https://ourairports.com/airports/KOPF/"
+  },
+  {
+    "id": "ORL",
+    "name": "Orlando Executive Airport",
+    "city": "Orlando",
+    "lat": 28.5455,
+    "lon": -81.332901,
+    "source": "https://ourairports.com/airports/KORL/"
   },
   {
     "id": "PCM",
@@ -16,19 +280,139 @@
     "source": "https://ourairports.com/airports/KPCM/"
   },
   {
-    "id": "FMY",
-    "name": "Page Field",
+    "id": "PGD",
+    "name": "Punta Gorda Airport",
+    "city": "Punta Gorda",
+    "lat": 26.9202,
+    "lon": -81.990501,
+    "source": "https://ourairports.com/airports/KPGD/"
+  },
+  {
+    "id": "PIE",
+    "name": "St. Petersburg Clearwater International Airport",
+    "city": "Pinellas Park",
+    "lat": 27.9102,
+    "lon": -82.687401,
+    "source": "https://ourairports.com/airports/KPIE/"
+  },
+  {
+    "id": "PNS",
+    "name": "Pensacola International Airport",
+    "city": "Pensacola",
+    "lat": 30.472718,
+    "lon": -87.186639,
+    "source": "https://ourairports.com/airports/KPNS/"
+  },
+  {
+    "id": "RSW",
+    "name": "Southwest Florida International Airport",
     "city": "Fort Myers",
-    "lat": 26.586599,
-    "lon": -81.863297,
-    "source": "https://ourairports.com/airports/KFMY/"
+    "lat": 26.534685,
+    "lon": -81.752816,
+    "source": "https://ourairports.com/airports/KRSW/"
+  },
+  {
+    "id": "SEF",
+    "name": "Sebring Regional Airport",
+    "city": "Sebring",
+    "lat": 27.45639992,
+    "lon": -81.3423996,
+    "source": "https://ourairports.com/airports/KSEF/"
+  },
+  {
+    "id": "SFB",
+    "name": "Orlando Sanford International Airport",
+    "city": "Orlando",
+    "lat": 28.774277,
+    "lon": -81.234626,
+    "source": "https://ourairports.com/airports/KSFB/"
+  },
+  {
+    "id": "SGJ",
+    "name": "Northeast Florida Regional Airport",
+    "city": "St Augustine",
+    "lat": 29.9592,
+    "lon": -81.339798,
+    "source": "https://ourairports.com/airports/KSGJ/"
+  },
+  {
+    "id": "SPG",
+    "name": "Albert Whitted Airport",
+    "city": "St Petersburg",
+    "lat": 27.7651,
+    "lon": -82.626999,
+    "source": "https://ourairports.com/airports/KSPG/"
+  },
+  {
+    "id": "SRQ",
+    "name": "Sarasota Bradenton International Airport",
+    "city": "Sarasota/Bradenton",
+    "lat": 27.394631,
+    "lon": -82.554359,
+    "source": "https://ourairports.com/airports/KSRQ/"
+  },
+  {
+    "id": "SUA",
+    "name": "Witham Field",
+    "city": "Stuart",
+    "lat": 27.18169975,
+    "lon": -80.22109985,
+    "source": "https://ourairports.com/airports/KSUA/"
+  },
+  {
+    "id": "TIX",
+    "name": "Space Coast Regional Airport",
+    "city": "Titusville",
+    "lat": 28.514799118042,
+    "lon": -80.799201965332,
+    "source": "https://ourairports.com/airports/KTIX/"
   },
   {
     "id": "TLH",
     "name": "Tallahassee International Airport",
     "city": "Tallahassee",
-    "lat": 30.4012,
-    "lon": -84.3543,
+    "lat": 30.401209,
+    "lon": -84.35433,
     "source": "https://ourairports.com/airports/KTLH/"
+  },
+  {
+    "id": "TMB",
+    "name": "Miami Executive Airport",
+    "city": "Miami",
+    "lat": 25.6479,
+    "lon": -80.4328,
+    "source": "https://ourairports.com/airports/KTMB/"
+  },
+  {
+    "id": "TPA",
+    "name": "Tampa International Airport",
+    "city": "Tampa",
+    "lat": 27.9755,
+    "lon": -82.533203,
+    "source": "https://ourairports.com/airports/KTPA/"
+  },
+  {
+    "id": "VRB",
+    "name": "Vero Beach Regional Airport",
+    "city": "Vero Beach",
+    "lat": 27.6556,
+    "lon": -80.417901,
+    "source": "https://ourairports.com/airports/KVRB/"
+  },
+  {
+    "id": "X04",
+    "name": "Orlando Apopka Airport",
+    "city": "Apopka",
+    "lat": 28.707199096679688,
+    "lon": -81.58170318603516,
+    "source": "https://ourairports.com/airports/KX04/"
+  },
+  {
+    "id": "ZPH",
+    "name": "Zephyrhills Municipal Airport",
+    "city": "Zephyrhills",
+    "lat": 28.228201,
+    "lon": -82.155899,
+    "source": "https://ourairports.com/airports/KZPH/"
   }
 ]

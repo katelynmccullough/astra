@@ -7,3 +7,8 @@ __pycache__/
 .venv/
 .DS_Store
 local_research_cache.json
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+application_default_credentials.json
