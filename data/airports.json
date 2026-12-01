@@ -1,0 +1,34 @@
+[
+  {
+    "id": "LAL",
+    "name": "Lakeland Linder International Airport",
+    "city": "Lakeland",
+    "lat": 27.9893,
+    "lon": -82.0207,
+    "source": "https://ourairports.com/airports/KLAL/"
+  },
+  {
+    "id": "PCM",
+    "name": "Plant City Municipal Airport",
+    "city": "Plant City",
+    "lat": 28.0002,
+    "lon": -82.1642,
+    "source": "https://ourairports.com/airports/KPCM/"
+  },
+  {
+    "id": "FMY",
+    "name": "Page Field",
+    "city": "Fort Myers",
+    "lat": 26.586599,
+    "lon": -81.863297,
+    "source": "https://ourairports.com/airports/KFMY/"
+  },
+  {
+    "id": "TLH",
+    "name": "Tallahassee International Airport",
+    "city": "Tallahassee",
+    "lat": 30.4012,
+    "lon": -84.3543,
+    "source": "https://ourairports.com/airports/KTLH/"
+  }
+]
