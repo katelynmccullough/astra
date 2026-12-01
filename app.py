@@ -164,9 +164,10 @@ def handler(workspace):
         def json(self,code,obj):self.send(code,json.dumps(obj,allow_nan=False).encode(),'application/json')
         def valid(self):return valid_host(self.headers.get('Host'),self.server.server_port)
         def do_GET(self):
+            path = self.path.partition('?')[0]
             if not self.valid():return self.json(403,{'error':'Host is not configured for this ASTRA service.'})
-            if self.path.startswith('/api/pdf/'):
-                result=workspace.exports.get(self.path.removeprefix('/api/pdf/'))
+            if path.startswith('/api/pdf/'):
+                result=workspace.exports.get(path.removeprefix('/api/pdf/'))
                 if result is None:return self.json(404,{'error':'Generate a fresh plan before exporting.'})
                 try:
                     from plan_pdf import build_pdf
@@ -174,9 +175,9 @@ def handler(workspace):
                 except ImportError:return self.json(503,{'error':'Install PDF support: python -m pip install reportlab'})
                 except Exception:return self.json(500,{'error':'PDF export failed.'})
                 self.send_response(200);self.send_header('Content-Type','application/pdf');self.send_header('Content-Disposition','attachment; filename=astra-response-plan.pdf');self.send_header('Content-Length',str(len(pdf)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(pdf);return
-            if self.path=='/api/info':return self.json(200,workspace.info())
-            if self.path in static:
-                p,t=static[self.path];return self.send(200,(ROOT/'web'/p).read_bytes(),t)
+            if path=='/api/info':return self.json(200,workspace.info())
+            if path in static:
+                p,t=static[path];return self.send(200,(ROOT/'web'/p).read_bytes(),t)
             return self.json(404,{'error':'Not found'})
         def do_POST(self):
             allowed=allowed_origins(self.server.server_port)
