@@ -128,6 +128,20 @@ The input fleet was one Jetson ONE-inspired class, two multirotor UAVs, one fixe
 
 The historical track is retrospective; county concern tiers and animation timing are scenario assumptions, not measured wind, flooding or damage. Red counties are excluded from staging in regional exercises; yellow and green are not certified safe. Critical-service references are not staging candidates. The tool does not establish flight permissions, aircraft performance, actual damage, airspace, weather, obstacles, charging, crew availability, facility access, or repositioning logistics. No live flight guidance or operational approval is provided. All coverage figures refer to a bounded resolved sample, not geographic area surveyed or services restored. A successful research pass is not proof that every potential lead was resolved.
 
+## PERFORMANCE / Known limitations
+
+> **Live simulation notice:** Initial simulations may take up to five minutes depending on Gemini response times, external data resolution and optimization complexity. Cached simulations are generally significantly faster.
+
+Occasionally, individual Gemini research passes may return incomplete or unusable results. Select **Refresh research** in the Research tab to recover missing findings. Previously successful research is retained, and unsupported findings are excluded from optimization. Research coverage may vary between live simulations.
+
+## NEXT / Future development
+
+- Reduce research latency through parallel processing and improved caching.
+- Implement automatic recovery for incomplete Gemini research passes.
+- Improve the consistency and completeness of infrastructure discovery.
+- Introduce persistent cloud caching across application restarts.
+- Expand validation of aircraft capabilities and historical disaster scenarios.
+
 ## VERIFY / Repository guide
 
 Run `python -m unittest discover -s tests -v` from the repository root. Offline tests use synthetic fixtures; validate actual provider behavior separately. Main competition application files:
