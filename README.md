@@ -147,3 +147,7 @@ Cloud spending controls are bounded per process, not hard account-wide budget ca
 ## LICENSE / MIT
 
 MIT — see [LICENSE](LICENSE). Source datasets retain their own terms and attribution. ASTRA is a research prototype for the Florida Polytechnic University AI Hackathon.
+
+## LIVE / Deployment
+
+[Launch ASTRA](https://astra-3fryna5vbq-ue.a.run.app/)
