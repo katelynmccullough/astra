@@ -12,3 +12,17 @@ local_research_cache.json
 *credentials*.json
 *service-account*.json
 application_default_credentials.json
+
+local_research_cache.json.tmp
+
+# Retired optional v4 snapshots (not used by the final release).
+data/v4_bridges.json
+data/v4_hospitals.json
+data/v4_milton_wind.json
+data/v4_milton_flood.json
+
+# Local update backups and temporary files
+.astra-update-backups/
+*.capacity.tmp
+*.repair.tmp
+*.zip

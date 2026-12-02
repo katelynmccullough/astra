@@ -65,6 +65,7 @@ def _comparison(points, sites, available, rounds, max_sites, augment):
         return {'status':'not_proven'}
     out={'status':'optimal','count':sum(x[j] for j,key in enumerate(keys) if key[0]=='check')}
     if augment:
+        out['assignments']=[{'point':key[1],'aircraft':key[2],'base':key[3]} for j,key in enumerate(keys) if key[0]=='check' and x[j]]
         out['additional']={k:x[idx[('extra',k)]] for k in kinds}
         out['deployed']={k:sum(x[j] for j,key in enumerate(keys) if key[:2]==('fleet',k)) for k in kinds}
         out['bases']=sum(x[j] for j,key in enumerate(keys) if key[0]=='base')

@@ -123,7 +123,7 @@ def parse_result(payload, catalog, grounded=True, model=MODEL):
     if not accepted and not suggestions:raise ValueError('No researched site matched the reference catalog and no reviewable facility leads were returned.')
     return {'mode':'live_grounded' if grounded else 'live_catalog_ai','model':model,'sites':accepted,'suggestions':suggestions,'sources':sources,'queries':[str(x)[:300] for x in meta.get('webSearchQueries',[])[:20]],'usage':payload.get('usageMetadata',{}),'research_text':text[:10000],'grounding_supports':meta.get('groundingSupports',[])}
 
-def research(points,catalog,key=None,opener=urllib.request.urlopen,grounded=True, gap_focus=False, prior_names=(), unrepresented=(), skip_transport=False, focused=False):
+def research(points,catalog,key=None,opener=urllib.request.urlopen,grounded=True, gap_focus=False, prior_names=(), unrepresented=(), skip_transport=False, focused=False, retry_passes=None):
     project=cloud_project() if key is None else ''
     if project and not re.fullmatch(r'[a-z][a-z0-9-]{4,28}[a-z0-9]',project):raise ValueError('Invalid Google Cloud project ID.')
     if not project:
@@ -216,6 +216,9 @@ def research(points,catalog,key=None,opener=urllib.request.urlopen,grounded=True
                 tasks=[('Major crossings and missing services',base+'Find up to eight additional critical references, prioritizing missing counties, named major bridges/causeways and missing hospitals. '+major+'For a Lee County historical exercise, specifically check whether the Sanibel Causeway has a documented public identity and location; do not invent a record if unavailable. Use types bridge, hospital, critical service. Counties: '+json.dumps(rows)+'. Missing counties: '+json.dumps(list(unrepresented))+'. Avoid duplicate names: '+json.dumps(list(prior_names)[:24])),
                        ('Staging references',base+'Search for up to six documented public airport, hangar, warehouse or public works references in neighboring lower-concern counties. Include source-supported numbered street addresses. Use only types airport, hangar, warehouse, public works. No claim of availability or safety. Counties and tiers: '+json.dumps(rows))]
         if gap_focus and skip_transport:tasks=[(label,task) for label,task in tasks if label!='Transport and missing counties']
+        if retry_passes is not None:
+            tasks=[(label,task) for label,task in tasks if label in retry_passes]
+            if not tasks:raise ValueError('No matching regional research passes to retry.')
         regional_model=setting("ASTRA_REGIONAL_MODEL") or (SEARCH_BACKUP if focused else MODEL)
         if regional_model not in (MODEL, SEARCH_BACKUP):raise ValueError("ASTRA_REGIONAL_MODEL must be gemini-3.5-flash-lite or gemini-3.5-flash.")
         combined=None; failures=[]; successful=[]

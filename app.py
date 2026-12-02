@@ -20,6 +20,8 @@ import aircraft_library
 import fleet_v4
 from resource_analysis import analyze as analyze_resources
 from bridge_inventory import BridgeInventory
+from capacity_preview import make_preview
+from research_recovery import failed_passes, recover
 ROOT=Path(__file__).resolve().parent
 
 class Workspace:
@@ -108,11 +110,16 @@ class Workspace:
             old_catalog=[{**a,'type':'airport','origin':'public_catalog'} for a in shortlist(points,safe_pool,limit=12,profiles=storm.PROFILES)] if safe_pool else []
             legacy_key=cache_key(old_catalog,'facility-discovery-v11-county-balanced')
         fresh=False
+        recovery_attempted=False
         previous_research=None
         if mode in ('live','live_catalog'):
             with self.lock:
                 previous_research=self.cache.get(cachekey) or (self.cache.get(legacy_key) if legacy_key else None)
                 if cachekey in self.cache and not refresh_research: evidence={**self.cache[cachekey],'mode':'cached_grounded' if mode=='live' else 'cached_catalog_ai','current_request_count':0}
+                elif focused and mode=='live' and refresh_research and failed_passes(previous_research):
+                    recovery_attempted=True
+                    evidence,fresh=recover(points,catalog,previous_research,research)
+                    if fresh:evidence['research_saved_at']=datetime.now(timezone.utc).isoformat()
                 else:
                     try:
                         evidence=research(points,catalog,grounded=mode=='live',**({'focused':True} if focused else {}))
@@ -199,7 +206,7 @@ class Workspace:
             return [p for p in ps if not any(n and fleet_v4.reachable(p,a,k) for k,n in caps.items() for a in ss)] if v4 else gaps(ps,ss,jetson,uas,profiles)
         missing=gap_points(points,eligible)
         target_gap=(bool(missing) and (avoid_red or require_all or sum(p['weight'] for p in missing)>.1*sum(p['weight'] for p in points))) or bool(replay)
-        if (fresh and mode=='live' and (not only_reviewed or replay) and target_gap and evidence.get('provider')
+        if (fresh and not recovery_attempted and mode=='live' and (not only_reviewed or replay) and target_gap and evidence.get('provider')
                 and evidence['mode']=='live_grounded' and not evidence.get('provider_blocked') and evidence.get('request_count',1)<3):
             before=sum(p['weight'] for p in missing)
             original_names=[l['name'] for l in leads]
@@ -292,6 +299,11 @@ class Workspace:
                     result['research']['warning']=' '.join(filter(None,[result['research'].get('warning'),'No resolved '+', '.join(missing_categories)+' references; discovery is incomplete.']))
         export_id=secrets.token_urlsafe(18)
         result['export_id']=export_id
+        # Reuse the resource comparison witness; no additional research or optimization.
+        preview=None
+        if v4:
+            try:preview=make_preview(result,secrets.token_urlsafe(18))
+            except (KeyError,TypeError,ValueError):pass
         with self.lock:
             if fresh and raw_evidence.get('mode') in ('live_grounded','live_catalog_ai'):
                 # Preserve a broader prior result if refresh produced fewer resolved references.
@@ -301,8 +313,9 @@ class Workspace:
                     if len(self.cache)>64:self.cache.pop(next(iter(self.cache)))
                     self.save_research()
             self.exports[export_id]=result
+            if preview:self.exports[preview['export_id']]=preview
             while len(self.exports)>20:self.exports.pop(next(iter(self.exports)))
-        return result
+        return {**result,'full_capacity_preview':preview} if preview else result
 
 def handler(workspace):
     static={'/':('index.html','text/html'),'/style.css':('style.css','text/css'),'/app.js':('app.js','text/javascript')}
