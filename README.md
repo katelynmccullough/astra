@@ -1,32 +1,31 @@
-# ASTRA — Disaster Reconnaissance Planner
+# ASTRA — Aerial Reconnaissance Intelligence
 
-A Florida-wide research prototype for planning civilian post-disaster assessments with limited advanced air mobility resources. Built for the 2026 Florida Polytechnic University AI Hackathon.
+**v4.0 · Competition release · Florida Polytechnic University AI Hackathon**
 
-ASTRA answers a focused question: given a set of places that need checking, a limited fleet and hypothetical staging locations, which places could be assessed under explicitly stated assumptions? It is not an operational flight planner or emergency dispatch system.
+ASTRA is a civilian disaster reconnaissance research simulator. It combines a historical hurricane replay, live Gemini research and mixed-integer resource allocation to compare hypothetical assessment plans for a limited fleet. It does not certify safe staging sites, generate navigable flight routes or authorize emergency operations.
 
-## Application
+## What the application does
 
-- **Workspace:** mark high, medium and low priority locations on a statewide map or enter coordinates; configure aircraft, rounds, home and candidate bases, maximum distinct staging sites, and optional mandatory coverage and red-area screening.
-- **Model report:** inspect live Gemini research and source links, approximate address matches, exclusions, aircraft allocations, alternative plans, coverage constraints and model assumptions. Export the modeled plan as PDF or JSON.
-- **Historical exercise:** Hurricane Milton, Lee County (October 2024). The example points and priorities are illustrative; they are not a recorded damage inventory.
+- **Plan:** select county concern tiers or replay Hurricane Milton (October 2024), configure a mixed aircraft fleet and compare hypothetical staging references and named assessment assignments. The replay uses historical track fixes; the timing of county tier reveal is illustrative.
+- **Research:** inspect grounded Gemini discoveries, source-linked address resolution and failed research passes.
+- **Model report:** compare a one-base fleet with distributed allocation, inspect assignments, uncertainty, staging limits and data coverage. Export PDF or JSON.
 
-The hosted URL will be added after deployment and verification. See [deployment instructions](DEPLOY.md).
+## Quick start
 
-## Quick start (local)
-
-Requires Python 3.12 or 3.13 and a terminal. Internet access is needed for live AI research, geocoding, optional street tiles and refreshing the catalog. County-map mode and catalog-only planning work without Gemini.
+Python 3.12 or 3.13 recommended. From the project root:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python setup_data.py
 python -m unittest discover -s tests -v
 python app.py
 ```
 
-Open `http://127.0.0.1:8502/`. Use `python app.py --no-browser` to prevent automatic opening. Windows users can activate with `.venv\Scripts\activate` instead. If the local catalog is missing or needs updating, run `python setup_data.py` before starting the app. The refresh downloads public OurAirports data, not Gemini results.
+Open http://127.0.0.1:8502/. Use `python app.py --no-browser` to prevent automatic browser opening. `setup_data.py` refreshes the airport reference catalog; an existing expanded catalog can be retained.
 
-For live Google Cloud Gemini research, install the Google Cloud CLI, then use a billing-enabled project with the Agent Platform / Vertex AI API enabled and permission to invoke Gemini:
+For live Google Cloud Gemini research, install Google Cloud CLI and use an authorized, billing-enabled project with the Agent Platform / Vertex AI API enabled:
 
 ```bash
 gcloud auth application-default login
@@ -34,80 +33,46 @@ python setup_cloud.py YOUR_PROJECT_ID
 python app.py
 ```
 
-Alternatively, `python setup_key.py` configures a Gemini Developer API key (search availability and billing differ by provider). The server reads credentials locally; credentials are not sent to the browser. Never publish `.env`, credential files or tokens. No API request is made on startup or while editing the map. Live research requests are made only when the user runs a live analysis. Explicit catalog-only mode makes no Gemini calls. See [deployment instructions](DEPLOY.md) for the separate Cloud Run service identity configuration.
+Alternatively, `python setup_key.py` configures a Gemini Developer API key. Provider access, grounding and billing vary. Credentials stay server-side; never publish `.env`, credential files or tokens. No Gemini requests occur on startup or while editing a scenario. Research is bounded; unchanged successful grounded results are cached locally. If a live request fails, a previously saved grounded result for the same scenario may be reused with an explicit label. Without usable grounded research, regional planning stops. Refresh research makes new requests. See [DEPLOY.md](DEPLOY.md) for deployment; public access and budget limits must be checked separately.
 
-## How it works
+## Data pipeline
 
-```mermaid
-flowchart TD
-    A[User priorities and fleet] --> B[Public geographic shortlist]
-    B --> C[Gemini grounded facility research]
-    C --> D[Source-linked public address resolution]
-    D --> E[Spatial concern screening]
-    E --> F{Coverage gaps?}
-    F -->|Yes, bounded additional pass| C2[Supplemental research]
-    C2 --> G[Retain original and new eligible references]
-    F -->|No| G
-    G --> H[Mixed-integer fleet allocation]
-    H --> I[Map, model report, PDF and JSON]
-```
+1. Select counties or replay Milton. County concern tiers are scenario assumptions derived from the historical response snapshot, not measured damage.
+2. Gemini uses Google Search in bounded passes to discover named hospitals, major bridges/causeways, essential public services and public staging references. The provider must return source-linked addresses or bridge identifiers; the application geocodes addresses and looks up source-linked FHWA identifiers when supplied. No automatic bulk infrastructure sampling. No model-generated coordinates are accepted.
+3. Compare hypothetical resource allocations using the five aircraft profiles. Unresolved findings stay out of the optimizer, and source evidence remains visible. Saved results are labeled as such.
 
-Gemini discovers public facility references and describes documented general functions. It does not invent coordinates or choose aircraft assignments. Source-linked public addresses are independently resolved using the U.S. Census Geocoder. Unresolved addresses remain visible for review. The catalog and user-entered references remain separate from AI findings. One bounded supplemental research pass can expand the set when geographic coverage is insufficient. If grounding is unavailable, the app explicitly distinguishes catalog-based AI analysis from grounded research; an explicit no-AI mode is also available.
+Sources: [NOAA historical track](https://www.nhc.noaa.gov/data/#hurdat), [FHWA 2024 bridge identifier lookup](https://www.fhwa.dot.gov/bridge/nbi/ascii2024.cfm), [Census Geocoder](https://www.census.gov/data/developers/data-sets/Geocoding-services.html), [OurAirports](https://ourairports.com/data/), [OpenStreetMap](https://www.openstreetmap.org/copyright). No hospital inventory, wind swath or water-mark import is needed. A bridge address may represent an approximate public crossing reference, not a surveyed bridge midpoint.
 
-## Optimization and spatial model
+## Optimization
 
-The solver is a mixed-integer program using `scipy.optimize.milp`. It chooses integer aircraft counts at candidate sites, binary site activations and binary assessment assignments under two modeled range scenarios (80% and 100% of nominal radius). It shares the fleet allocation across both scenarios but permits different check assignments. Each aircraft can perform at most one representative check per assumed round at its assigned site; each point is assigned at most once per scenario. The number of aircraft, number of rounds and distinct staging-site limit are constrained.
+The solver uses `scipy.optimize.milp` to allocate integer aircraft counts across eligible sites and binary checks under shared fleet deployment in two scenarios (80% and 100% of assumed nominal radius). Each aircraft can perform one representative check per assumed round; it stays at its assigned site. Each named location is assigned at most once per scenario. Fleet size, staging-site cap and round count remain enforced. A fixed-wing airplane is restricted to airport-category references; no runway or other operational compatibility is certified.
 
-Normal mode prioritizes reduced-range weighted coverage, then nominal coverage and reduced-range assessment count. Among equal-coverage plans it minimizes distinct sites before distance. Mandatory mode tries full coverage in both scenarios with up to four assumed rounds; when infeasible, it reports the best partial result with assessment count first. It does not relax aircraft ranges or the staging limit to manufacture success. A solver timeout is reported as a failure to establish an optimum, not an optimal result.
-
-Priority weights are high = 5, medium = 3, low = 1. Coverage is the sum of assigned weights divided by total marked priority weight; it is not a percentage of people assisted or damage surveyed. The display also reports the number of assigned points. The 90% target is diagnostic, not guaranteed.
-
-The map displays approximate 2 km priority buffers. Nearby red markers can form combined concern envelopes using convex hulls. With staging screening enabled, candidates in the assumed red concern zones are excluded. These are user-defined planning precautions, not measured hazards. Site screening does not establish a safe flight path.
+The objective prioritizes healthcare and other critical services for Milton, and county priority with a hospital bonus for custom county scenarios. After reduced-range and nominal objective coverage, the model considers assessment count, base consolidation and modeled distance. Mandatory mode checks up to four rounds; if full coverage is infeasible, it reports a partial result instead of relaxing range or staging limits. The single-base comparator uses weighted matching with the same resolved references and fleet; the distributed one-round and selected-round results are reported separately. A solver timeout is an error, not a claim of an optimum.
 
 | Illustrative profile | Endurance | Speed | Reserve | Assessment | Nominal radius |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Jetson ONE-inspired | 20 min | 40 km/h | 25% | 3 min | 4.0 km |
-| Illustrative uncrewed aircraft | 30 min | 40 km/h | 25% | 3 min | 6.5 km |
+| Jetson ONE-inspired | 20 min | 40 km/h | 25% | 3 min | 4 km |
+| Multirotor UAV | 45 min | 40 km/h | 25% | 5 min | 9.58 km |
+| Fixed-wing VTOL UAV | 100 min | 80 km/h | 25% | 10 min | 43.33 km |
+| Helicopter | 180 min | 180 km/h | 25% | 10 min | 187.5 km |
+| Fixed-wing airplane | 180 min | 180 km/h | 25% | 10 min | 187.5 km |
 
-Radius is modeled as `max(0, endurance × (1 − reserve) − assessment time) × speed / 120`. Distances are great-circle estimates; each check is an independent return trip. The display is not a multi-stop flight route or a validated aircraft performance model. Multiple rounds assume ready crews and fresh batteries. The coordination reference is either user-selected or associated with the busiest modeled site; it is not an independent location-optimization objective.
+These are assumed capability classes, not certified aircraft performance or operating guidance. Modeled radius = `max(0, endurance × (1 − reserve) − assessment time) × speed / 120`. Distances are great-circle estimates for independent return trips; there is no routing, charging or elapsed-time model. More rounds assume ready crews and replenished resources. The coordination reference is a user-entered reference or the busiest modeled base, not independently optimized headquarters.
 
-## Evaluation
+## Historical screening and uncertainty
 
-The original one-site-per-aircraft-type, one-round baseline and distributed-fleet variants are compared using the same candidate set and fleet within each run. Two development runs reported the following weighted coverage:
+Red counties are excluded from staging by default. Historical replay excludes unknown counties as well; yellow and green are unverified. Critical-service assessment references are never staging candidates.
 
-| Recorded scenario | Baseline, one round | Distributed, one round | Distributed, entered rounds | Assigned checks |
-| --- | ---: | ---: | ---: | ---: |
-| Lee County / Milton, two rounds | 41% | 63% | 63% | 5/7 |
-| South Florida, three rounds | 19% | 40% | 42% | 6/16 |
+No county is certified safe; no model can infer flight suitability from sparse historical weather evidence alone. The system does not validate weather, airspace, obstacles, charging, crew, permissions, access, aircraft performance, actual disaster damage or repositioning logistics. All results require human review. A percentage describes only the selected assessment sample and modeled weights, not people helped, roads reopened or an area surveyed. Research completeness and assignment coverage are distinct.
 
-These are rounded results from individual live-research simulations, not averages or a controlled real-world trial. Results depend on returned research, geocoding, priorities, screening and model assumptions. The Lee County run excluded five references using the red-area rule and correctly reported full coverage infeasible. The South Florida run demonstrated that wider geographic coverage is not guaranteed by increasing rounds. A new live research run may differ. The numerical model is deterministic for fixed inputs subject to solver tie behavior; live research is not. JSON exports preserve the input, research result and modeled allocation for inspection.
+## Verification
 
-Run the test suite with `python -m unittest discover -s tests -v`. Tests cover allocation, geographic screening, address matching, provider-error handling, mandatory coverage, consolidation, source handling and hosted access safeguards. The release snapshot passed 59 automated tests; the cloud-auth tests mock the provider and do not demonstrate a live deployed service. No test establishes operational aviation feasibility.
+Run `python -m unittest discover -s tests -v`. Tests use synthetic fixtures for research handling, county selection, five-aircraft allocation, and export. Actual Gemini availability and address matching must be verified on the deployment account. Do not present fixture results as empirical results.
 
-## Responsible use and limitations
+## Deployment and cost
 
-Only public institutional or commercial reference information is researched; user-entered facility names and exact user assessment coordinates are not sent to Gemini. Public research is requested using region summaries and public catalog references. Do not enter personal or sensitive information. Provider-returned source lists do not establish that every statement is correct. Approximate address matches are not surveyed launch coordinates. Airports and other facilities are not approved launch or storage locations, and facility permissions, availability, storm status and access are unverified. Known military-only catalog entry HST is excluded; the remaining catalog is not an independently vetted operating registry.
+See [DEPLOY.md](DEPLOY.md). Keep credentials out of Git, use an authorized service identity, check credits and quotas, and protect live public access. Cloud Run request budgets reset per process and are not hard account-wide spending limits. The published service may be an older version until redeployed and verified.
 
-The model does not represent real-time hazards, airspace, weather, obstacles, terrain clearance, charging, aircraft repositioning, staffing, insurance, legal approval or flight scheduling. A reported feasible result is only feasible within the mathematical assumptions. It is not a recommendation to operate an aircraft or direct emergency responders.
+### Fleet adequacy comparison
 
-Live research is bounded per analysis and public hosting adds a process-level provider call allowance. Cloud Run is not a hard spending cap. Review billing and disable public live research when not needed. No API keys or personal cloud credential files are part of the application.
-
-## Data and references
-
-- Florida county geometry: simplified subset of matplotlib Basemap's `UScounties.shp` dataset. Its original vintage is not independently established; the geometry is geographic context, not a precise coastal hazard dataset. [Basemap project](https://github.com/matplotlib/basemap).
-- Public aviation reference catalog: [OurAirports open data](https://ourairports.com/data/), public domain. Fixed Florida identifier sample; not a complete facility registry.
-- Street-map tiles: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); attribution is displayed. Offline county map remains available.
-- Public address lookup: [U.S. Census Geocoder](https://www.census.gov/data/developers/data-sets/Geocoding-services.html). Matches are approximate.
-- Historical context: [NOAA Storm Events Database](https://www.ncei.noaa.gov/access/storm-events-database/), [Lee County](https://www.leefl.gov/1049/Milton-Helene), [City of Sanibel](https://www.mysanibel.com/295/Sanibel-Island-Beach-Park-Closures). Historical context does not establish current facility or flight suitability.
-- Aircraft context: [Jetson ONE](https://jetson.com/jetson-one); the model parameters are illustrative, not certified limits.
-- [FDOT aviation](https://www.fdot.gov/aviation/), [Google Search grounding](https://ai.google.dev/gemini-api/docs/google-search).
-
-The repository uses the MIT license for original code; third-party data and dependencies retain their applicable licenses and terms. AI-assisted development tools were used during implementation. Google Gemini is integrated as a runtime research service.
-
-## Future work
-
-Integrate timestamped, verified disaster observations and facility status; evaluate candidate identities against authoritative registries; calibrate aircraft models with measured performance; add resource relocation, charging and crew scheduling; compare methods over reproducible scenario sets; and involve emergency-management and aviation professionals before considering operational use.
-
-## License
-
-See [LICENSE](LICENSE).
+The Model report and PDF include an independent count-first comparison using the entered fleet, plus a bounded integer-programming calculation that minimizes additional aircraft required to assign every resolved reference. Both preserve the same screened candidate bases, base limit, rounds and reduced-range profiles. The additional fleet may contain up to eight aircraft per type; ties minimize deployed aircraft and bases. This is a counterfactual research calculation, not a procurement or operational recommendation. The primary priority-based plan is unchanged. If the comparison cannot prove an optimum within its local time limit, it reports that explicitly. It makes no Gemini calls. Unresolved or undiscovered facilities are not included in the required fleet estimate.

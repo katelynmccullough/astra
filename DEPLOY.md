@@ -57,3 +57,7 @@ gcloud run services update astra --project="$PROJECT" --region="$REGION" --updat
 After the competition, delete the Cloud Run service if no longer needed and review retained build artifacts and other resources for charges. Save the final GitHub release before deleting anything.
 
 Official docs: https://docs.cloud.google.com/run/docs/deploying-source-code and https://docs.cloud.google.com/run/docs/securing/service-identity.
+
+## v4 final release
+
+No new public-data import is required. Use the existing airport and county map references. Keep `.env`, personal credentials, and local research cache out of deployment. Preserve the service identity and origin settings; smoke-test Gemini and PDF after deployment.

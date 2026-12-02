@@ -28,10 +28,10 @@ def validate_points(points):
     if len({(p['lat'],p['lon']) for p in out})!=len(out): raise ValueError('Duplicate assessment coordinates.')
     return out
 
-def shortlist(points, airports, limit=8):
+def shortlist(points, airports, limit=8, profiles=PROFILES):
     """Bound search to geographically relevant catalog sites. Not a suitability assessment."""
     if not airports: raise ValueError('Airport reference catalog empty.')
-    r=max(map(radius,PROFILES.values()))
+    r=max(map(radius,profiles.values()))
     ranked=sorted(airports,key=lambda a:(-sum(p['weight'] for p in points if distance(a,p)<=r),sum(p['weight']*distance(a,p) for p in points),a['id']))
     near=[]
     for p in sorted(points,key=lambda p:-p['weight']):
@@ -39,7 +39,7 @@ def shortlist(points, airports, limit=8):
         if a not in near: near.append(a)
     return (near+[a for a in ranked if a not in near])[:limit]
 
-def allocation(points, jetson, uas, jbase, ubase, factor):
+def allocation(points, jetson, uas, jbase, ubase, factor, profiles=PROFILES):
     """DP: best weighted coverage, then number assigned, then shortest distance."""
     states={(0,0):((0,0,0.0),[])}
     for p in points:
@@ -48,14 +48,14 @@ def allocation(points, jetson, uas, jbase, ubase, factor):
             for kind,base,used,cap,k in [('jetson',jbase,j,jetson,(j+1,u)),('uas',ubase,u,uas,(j,u+1))]:
                 if base is None or used>=cap: continue
                 d=distance(p,base)
-                if d>radius(PROFILES[kind])*factor: continue
+                if d>radius(profiles[kind])*factor: continue
                 s=(score[0]+p['weight'],score[1]+1,score[2]-2*d)
                 if k not in nxt or s>nxt[k][0]:
                     nxt[k]=(s,assignments+[{'point':p['id'],'aircraft':kind,'base':base['id'],'round_trip_km':round(2*d,2)}])
         states=nxt
     return max(states.values(),key=lambda x:x[0])
 
-def optimize(points, candidates, jetson, uas, suitable):
+def optimize(points, candidates, jetson, uas, suitable, profiles=PROFILES):
     if type(jetson) is not int or type(uas) is not int or not 0<=jetson<=8 or not 0<=uas<=8: raise ValueError('Aircraft counts must be 0–8.')
     if suitable is not True: raise ValueError('Confirm hypothetical suitable conditions for this research exercise.')
     if not candidates or not jetson+uas: raise ValueError('Need a reference site and at least one aircraft.')
@@ -63,7 +63,7 @@ def optimize(points, candidates, jetson, uas, suitable):
     for j,u in combos:
         scores=[]; assigns=[]
         for f in FACTORS:
-            score, a=allocation(points,jetson,uas,j,u,f); scores.append(score); assigns.append(a)
+            score, a=allocation(points,jetson,uas,j,u,f,profiles); scores.append(score); assigns.append(a)
         # Robust primary objective, then nominal value, then distance.
         key=(scores[0][0],scores[1][0],scores[0][1],scores[0][2],scores[1][2])
         rows.append({'jetson_base':j['id'] if j else None,'uas_base':u['id'] if u else None,'reduced_weight':scores[0][0],'nominal_weight':scores[1][0],'assignments':assigns[0],'nominal_assignments':assigns[1],'_key':key})
@@ -87,4 +87,4 @@ def optimize(points, candidates, jetson, uas, suitable):
             'best_used_weight':candidate['reduced_weight'] if candidate else None,
             'best_used_count':len(candidate['assignments']) if candidate else None,
             'best_used_pair':{'jetson_base':candidate['jetson_base'],'uas_base':candidate['uas_base']} if candidate else None})
-    return {'selected':best,'alternatives':rows[:12],'site_audit':audit,'evaluated':len(rows),'total_weight':sum(p['weight'] for p in points),'point_count':len(points),'radii':{k:round(radius(v),2) for k,v in PROFILES.items()},'factor':FACTORS[0],'profiles':PROFILES}
+    return {'selected':best,'alternatives':rows[:12],'site_audit':audit,'evaluated':len(rows),'total_weight':sum(p['weight'] for p in points),'point_count':len(points),'radii':{k:round(radius(v),2) for k,v in profiles.items()},'factor':FACTORS[0],'profiles':profiles}

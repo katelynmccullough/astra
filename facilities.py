@@ -1,8 +1,8 @@
 """User-reviewed reference inputs, never site approval or flight guidance."""
 from math import isfinite
-from model import allocation, FACTORS
+from model import allocation, FACTORS, PROFILES
 
-TYPES=('hangar','emergency management','public works','warehouse','open area','airport','other')
+TYPES=('hangar','emergency management','public works','warehouse','open area','airport','other','hospital','bridge','critical service')
 
 def ring_contains(lon,lat,ring):
     hit=False
@@ -34,7 +34,7 @@ def user_references(body,counties):
     if len({(s['lat'],s['lon']) for s in sites})!=len(sites):raise ValueError('Duplicate staging references.')
     return home,hq,sites
 
-def home_comparison(points,home,jetson,uas):
+def home_comparison(points,home,jetson,uas,profiles=PROFILES):
     if not home:return None
-    scores=[allocation(points,jetson,uas,home,home,f) for f in FACTORS]
+    scores=[allocation(points,jetson,uas,home,home,f,profiles) for f in FACTORS]
     return {'reduced_weight':scores[0][0][0],'nominal_weight':scores[1][0][0],'count':len(scores[0][1]),'assignments':scores[0][1]}

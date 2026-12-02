@@ -1,0 +1,8 @@
+# ASTRA v3.4 — Gemini availability and local replay
+
+This patch assumes v3.3 has already been installed. No changes to visual styling, model constraints, cloud credentials or public deployment.
+
+- Regional grounded research uses `gemini-3.5-flash-lite` by default. To explicitly select the previous model, launch with `ASTRA_REGIONAL_MODEL=gemini-3.5-flash python app.py`. This does not switch providers or guarantee quota availability. Four bounded research passes remain; 429 stops further requests rather than retrying automatically.
+- After successful local research and plan generation, public grounded research and resolved public address/bridge references are saved in `local_research_cache.json` (ignored by Git and cloud builds). The cache matches the exact scenario and public catalog, not the fleet counts. A weaker refresh does not overwrite a broader saved regional sample. Cached research is labeled, timestamped, and costs zero Gemini requests on a normal rerun. If a new refresh fails, a matching prior successful result can be reused with a warning. The current browser plan is also retained on a failed new run when the inputs haven't changed.
+- No existing successful research is invented or shipped in this patch. First-time research still needs a successful provider response. Local disk cache is not shared with Cloud Run, which continues using its existing process memory cache and request allowance. Cached research is not current operational evidence.
+- Run `python -m unittest discover -s tests -v`, then `python app.py`. Tests use synthetic provider fixtures, not live Gemini requests. 79 tests and JavaScript syntax check passed during packaging.

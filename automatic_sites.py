@@ -27,7 +27,7 @@ def geocode(address, opener=None):
     except (OSError,ValueError,TypeError,KeyError,IndexError,AttributeError):return None
 
 
-def resolve_leads(leads,points,counties,existing,lookup=geocode,enabled=True):
+def resolve_leads(leads,points,counties,existing,lookup=geocode,enabled=True,max_distance=35):
     """Auto-add unique, source-linked address matches as simulation-only references.
     No user-entered addresses or assessment coordinates are sent to the geocoder.
     """
@@ -38,7 +38,7 @@ def resolve_leads(leads,points,counties,existing,lookup=geocode,enabled=True):
         if not match:return None,'Address lookup did not return a unique match'
         try:
             lat,lon=match['lat'],match['lon']; county=county_at(lat,lon,counties)
-            if not county or not any(distance(p,match)<=35 for p in points):return None,'Outside the study area'
+            if not county or not any(distance(p,match)<=max_distance for p in points):return None,'Outside the study area'
         except (ValueError,TypeError,KeyError):return None,'Invalid location match'
         return {**match,'city':county},None
     # Bounded independent lookups. Only public research addresses are submitted.

@@ -1,0 +1,5 @@
+# ASTRA v4 — fleet adequacy correction
+
+Unzip over the final v4 correction. No new packages, datasets or Gemini requests are needed by the numerical comparison. Stop the local server first. Run `python -m unittest discover -s tests -v`, then start the application normally. Run the same scenario again (not Refresh research) to reuse its saved research if available.
+
+The current priority plan is preserved. The additional analysis calculates the maximum number of resolved references the existing fleet could check, without prioritizing hospitals, and the minimum number of extra aircraft (up to eight of each type in total) that could check all resolved references under the same screened sites, rounds and base limit. An independent reduced-range integer model is sufficient because those assignments are feasible under the nominal range too. The estimate does not model actual flights, elapsed time, charging, availability, staffing, cost, permissions, or damage. If no complete solution exists or optimality cannot be established, the report says so. Incomplete discovery limits the interpretation. The comparison does not change the entered fleet or the saved plan.
